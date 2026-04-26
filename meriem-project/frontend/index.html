@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Store</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        /* HEADER */
+        
+        .top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #6366f1;
+        }
+        
+        .search-box {
+            flex: 1;
+            margin: 0 40px;
+            display: flex;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5f5;
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .search-box button {
+            padding: 12px 20px;
+            border: none;
+            background: #6366f1;
+            color: white;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+        /* MENU */
+        
+        .menu {
+            display: flex;
+            gap: 25px;
+            padding: 12px 40px;
+            background: white;
+            font-weight: 500;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .menu span {
+            cursor: pointer;
+        }
+        
+        .menu span:hover {
+            color: #6366f1;
+        }
+        /* HERO */
+        
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px;
+            background: #eef2ff;
+        }
+        
+        .hero-text {
+            max-width: 500px;
+        }
+        
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .hero-text p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        .hero-text button {
+            padding: 12px 25px;
+            background: #6366f1;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .hero-text button:hover {
+            transform: scale(1.05);
+        }
+        
+        .hero img {
+            width: 400px;
+            border-radius: 20px;
+        }
+        /* PRODUCTS */
+        
+        .container {
+            padding: 40px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-body {
+            padding: 15px;
+        }
+        
+        .price {
+            color: #6366f1;
+            font-weight: 700;
+        }
+        /* FORM */
+        
+        .form {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        button.submit {
+            width: 100%;
+            padding: 10px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        /* MESSAGES */
+        
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+        
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- HEADER -->
+        <div class="top-header">
+            <div class="logo">ShoeStore</div>
+
+            <div class="search-box">
+                <input v-model="search" placeholder="Search shoes...">
+                <button @click="loadProducts">Search</button>
+            </div>
+
+            <div>👤 🛒</div>
+        </div>
+
+        <!-- MENU -->
+        <div class="menu">
+            <span @click="view='home'">Home</span>
+            <span @click="loadProducts">Sneakers</span>
+            <span @click="view='add'">Add Product</span>
+        </div>
+
+        <!-- HOME -->
+        <div v-if="view==='home'" class="hero">
+            <div class="hero-text">
+                <h1>Better Shoes, Better Life</h1>
+                <p>Discover modern sneakers with premium comfort and style.</p>
+                <button @click="loadProducts">Shop Now</button>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+        </div>
+
+        <!-- PRODUCTS -->
+        <div v-if="view==='products'" class="container">
+            <h2>Products</h2>
+
+            <div class="grid">
+                <div class="card" v-for="p in products" :key="p.id">
+                    <img :src="p.image_url">
+                    <div class="card-body">
+                        <h3>{{p.name}}</h3>
+                        <p>{{p.description}}</p>
+                        <div class="price">€{{p.price}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD PRODUCT -->
+        <div v-if="view==='add'" class="container">
+            <div class="form">
+                <input v-model="form.name" placeholder="Name">
+                <textarea v-model="form.description" placeholder="Description"></textarea>
+                <input v-model="form.price" type="number" placeholder="Price">
+                <input v-model="form.image_url" placeholder="Image URL">
+
+                <button class="submit" @click="addProduct">Add</button>
+
+                <p class="success">{{msg}}</p>
+                <p class="error">{{errorMsg}}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const API = 'http://127.0.0.1:5000/api';
+        const {
+            createApp,
+            ref
+        } = Vue;
+
+        createApp({
+            setup() {
+                const view = ref('home');
+                const products = ref([]);
+                const search = ref('');
+                const msg = ref('');
+                const errorMsg = ref('');
+
+                const form = ref({
+                    name: '',
+                    description: '',
+                    price: '',
+                    image_url: ''
+                });
+
+                function loadProducts() {
+                    view.value = 'products';
+
+                    let url = API + '/products';
+
+                    if (search.value.trim() !== '') {
+                        url = API + '/products/search?q=' + encodeURIComponent(search.value);
+                    }
+
+                    fetch(url)
+                        .then(res => res.json())
+                        .then(data => {
+                            products.value = data;
+                        })
+                        .catch(() => {
+                            errorMsg.value = "Error loading products";
+                        });
+                }
+
+                function addProduct() {
+                    msg.value = '';
+                    errorMsg.value = '';
+
+                    fetch(API + '/products', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: form.value.name,
+                                description: form.value.description,
+                                price: Number(form.value.price),
+                                image_url: form.value.image_url
+                            })
+                        })
+                        .then(res => res.json().then(data => ({
+                            status: res.status,
+                            body: data
+                        })))
+                        .then(res => {
+
+                            if (res.status === 201) {
+                                msg.value = "Product added successfully ✔️";
+
+                                form.value = {
+                                    name: '',
+                                    description: '',
+                                    price: '',
+                                    image_url: ''
+                                };
+
+                                loadProducts();
+                            } else if (res.status === 422) {
+                                errorMsg.value = Object.values(res.body.errors).join(' | ');
+                            } else {
+                                errorMsg.value = res.body.error || "Error";
+                            }
+                        })
+                        .catch(() => {
+                            errorMsg.value = "Cannot connect to backend";
+                        });
+                }
+
+                return {
+                    view,
+                    products,
+                    form,
+                    addProduct,
+                    loadProducts,
+                    msg,
+                    search,
+                    errorMsg
+                };
+            }
+        }).mount('#app');
+    </script>
+
+</body>
+
+</html>
