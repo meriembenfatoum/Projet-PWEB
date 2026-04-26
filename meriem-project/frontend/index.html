@@ -19,7 +19,6 @@
         body {
             font-family: 'Poppins', sans-serif;
             background: #f8fafc;
-            color: #1e293b;
         }
         /* HEADER */
         
@@ -29,7 +28,6 @@
             justify-content: space-between;
             padding: 15px 40px;
             background: white;
-            border-bottom: 1px solid #e2e8f0;
         }
         
         .logo {
@@ -47,16 +45,15 @@
         .search-box input {
             flex: 1;
             padding: 12px;
-            border: 1px solid #cbd5f5;
+            border: 1px solid #ccc;
             border-radius: 8px 0 0 8px;
         }
         
         .search-box button {
             padding: 12px 20px;
-            border: none;
             background: #6366f1;
             color: white;
-            border-radius: 0 8px 8px 0;
+            border: none;
             cursor: pointer;
         }
         /* MENU */
@@ -66,63 +63,58 @@
             gap: 25px;
             padding: 12px 40px;
             background: white;
-            font-weight: 500;
-            border-bottom: 1px solid #e2e8f0;
         }
         
         .menu span {
             cursor: pointer;
+            transition: 0.3s;
         }
         
         .menu span:hover {
             color: #6366f1;
+            transform: scale(1.1);
         }
         /* HERO */
         
         .hero {
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             padding: 60px;
             background: #eef2ff;
         }
         
-        .hero-text {
-            max-width: 500px;
-        }
-        
         .hero-text h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
+            font-size: 3rem
         }
         
         .hero-text p {
-            color: #64748b;
-            margin-bottom: 20px;
+            margin: 10px 0
         }
         
         .hero-text button {
             padding: 12px 25px;
             background: #6366f1;
-            border: none;
             color: white;
+            border: none;
             border-radius: 8px;
-            cursor: pointer;
-            transition: 0.3s;
         }
         
-        .hero-text button:hover {
-            transform: scale(1.05);
+        .hero-images {
+            display: flex;
+            gap: 20px;
         }
         
-        .hero img {
-            width: 400px;
+        .hero-images img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
             border-radius: 20px;
         }
         /* PRODUCTS */
         
         .container {
-            padding: 40px;
+            padding: 40px
         }
         
         .grid {
@@ -140,8 +132,7 @@
         }
         
         .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-8px)
         }
         
         .card img {
@@ -151,31 +142,57 @@
         }
         
         .card-body {
-            padding: 15px;
+            padding: 15px
         }
         
         .price {
             color: #6366f1;
-            font-weight: 700;
+            font-weight: 700
+        }
+        /* SPLIT LAYOUT (IMPORTANT 🔥) */
+        
+        .split-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .split-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            width: 100%;
+        }
+        /* IMAGE LEFT */
+        
+        .split-image img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        /* TEXT RIGHT */
+        
+        .split-text {
+            flex: 1;
+        }
+        
+        .split-text h2 {
+            margin-bottom: 15px;
+        }
+        
+        .split-text p {
+            margin-bottom: 10px;
         }
         /* FORM */
         
-        .form {
-            max-width: 400px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        }
-        
-        input,
-        textarea {
+        .form input,
+        .form textarea {
             width: 100%;
             padding: 10px;
             margin-bottom: 10px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
         }
         
         button.submit {
@@ -184,19 +201,25 @@
             background: #6366f1;
             color: white;
             border: none;
-            border-radius: 8px;
-            cursor: pointer;
         }
-        /* MESSAGES */
         
         .success {
-            color: green;
-            margin-top: 10px;
+            color: green
         }
         
         .error {
-            color: red;
-            margin-top: 10px;
+            color: red
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width:768px) {
+            .split-content {
+                flex-direction: column;
+            }
+            .split-image img {
+                width: 100%;
+                height: 250px;
+            }
         }
     </style>
 </head>
@@ -210,7 +233,7 @@
             <div class="logo">ShoeStore</div>
 
             <div class="search-box">
-                <input v-model="search" placeholder="Search shoes...">
+                <input v-model="search" @keyup.enter="loadProducts" placeholder="Search shoes...">
                 <button @click="loadProducts">Search</button>
             </div>
 
@@ -222,17 +245,22 @@
             <span @click="view='home'">Home</span>
             <span @click="loadProducts">Sneakers</span>
             <span @click="view='add'">Add Product</span>
+            <span @click="view='about'">About Us</span>
+            <span @click="view='contact'">Contact</span>
         </div>
 
-        <!-- HOME -->
+        <!-- HERO -->
         <div v-if="view==='home'" class="hero">
             <div class="hero-text">
                 <h1>Better Shoes, Better Life</h1>
-                <p>Discover modern sneakers with premium comfort and style.</p>
+                <p>Discover modern sneakers with style.</p>
                 <button @click="loadProducts">Shop Now</button>
             </div>
 
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+            <div class="hero-images">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519">
+            </div>
         </div>
 
         <!-- PRODUCTS -->
@@ -251,18 +279,71 @@
             </div>
         </div>
 
-        <!-- ADD PRODUCT -->
-        <div v-if="view==='add'" class="container">
-            <div class="form">
-                <input v-model="form.name" placeholder="Name">
-                <textarea v-model="form.description" placeholder="Description"></textarea>
-                <input v-model="form.price" type="number" placeholder="Price">
-                <input v-model="form.image_url" placeholder="Image URL">
+        <!-- ADD PRODUCT (SPLIT) -->
+        <div v-if="view==='add'" class="container split-section">
 
-                <button class="submit" @click="addProduct">Add</button>
+            <div class="split-content">
 
-                <p class="success">{{msg}}</p>
-                <p class="error">{{errorMsg}}</p>
+                <div class="split-image">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+                </div>
+
+                <div class="split-text">
+                    <h2>Add Product</h2>
+
+                    <div class="form">
+                        <input v-model="form.name" placeholder="Name">
+                        <textarea v-model="form.description" placeholder="Description"></textarea>
+                        <input v-model="form.price" type="number" placeholder="Price">
+                        <input v-model="form.image_url" placeholder="Image URL">
+
+                        <button class="submit" @click="addProduct">Add</button>
+
+                        <p class="success">{{msg}}</p>
+                        <p class="error">{{errorMsg}}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ABOUT (SPLIT) -->
+        <div v-if="view==='about'" class="container split-section">
+
+            <div class="split-content">
+
+                <div class="split-image">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5 ">
+                </div>
+
+                <div class="split-text ">
+                    <h2>About Us</h2>
+                    <p>Welcome to <strong>ShoeStore</strong> 👟</p>
+                    <p>We are passionate about sneakers and fashion.</p>
+                    <p>This project uses Vue.js, Flask and MySQL.</p>
+                    <p><strong>Style + Comfort + Quality</strong></p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONTACT (SPLIT) -->
+        <div v-if="view==='contact' " class="container split-section ">
+
+            <div class="split-content ">
+
+                <div class="split-image ">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5 ">
+                </div>
+
+                <div class="split-text ">
+                    <h2>Contact Us</h2>
+                    <p><strong>📧 Email:</strong> shoestore@email.com</p>
+                    <p><strong>📞 Phone:</strong> +213 796783095</p>
+                    <p><strong>📍 Address:</strong> Boumerdess, Algeria</p>
+                    <p><strong>🕒 Hours:</strong> 09:00 - 18:00</p>
+                </div>
+
             </div>
         </div>
 
@@ -277,6 +358,7 @@
 
         createApp({
             setup() {
+
                 const view = ref('home');
                 const products = ref([]);
                 const search = ref('');
@@ -295,74 +377,57 @@
 
                     let url = API + '/products';
 
-                    if (search.value.trim() !== '') {
-                        url = API + '/products/search?q=' + encodeURIComponent(search.value);
+                    if (search.value && search.value.trim() !== '') {
+                        url = API + '/products/search?q=' + encodeURIComponent(search.value.trim());
                     }
 
                     fetch(url)
-                        .then(res => res.json())
-                        .then(data => {
-                            products.value = data;
-                        })
-                        .catch(() => {
-                            errorMsg.value = "Error loading products";
-                        });
+                        .then(r => r.json())
+                        .then(d => products.value = d)
                 }
 
                 function addProduct() {
-                    msg.value = '';
-                    errorMsg.value = '';
-
                     fetch(API + '/products', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json'
                             },
                             body: JSON.stringify({
-                                name: form.value.name,
-                                description: form.value.description,
-                                price: Number(form.value.price),
-                                image_url: form.value.image_url
+                                ...form.value,
+                                price: Number(form.value.price)
                             })
                         })
-                        .then(res => res.json().then(data => ({
-                            status: res.status,
-                            body: data
+                        .then(r => r.json().then(d => ({
+                            status: r.status,
+                            body: d
                         })))
                         .then(res => {
-
                             if (res.status === 201) {
-                                msg.value = "Product added successfully ✔️";
-
+                                msg.value = "Added ✔️ ";
                                 form.value = {
                                     name: '',
                                     description: '',
                                     price: '',
                                     image_url: ''
                                 };
-
                                 loadProducts();
-                            } else if (res.status === 422) {
-                                errorMsg.value = Object.values(res.body.errors).join(' | ');
                             } else {
-                                errorMsg.value = res.body.error || "Error";
+                                errorMsg.value = "Error ";
                             }
                         })
-                        .catch(() => {
-                            errorMsg.value = "Cannot connect to backend";
-                        });
                 }
 
                 return {
                     view,
                     products,
-                    form,
-                    addProduct,
-                    loadProducts,
-                    msg,
                     search,
-                    errorMsg
-                };
+                    form,
+                    msg,
+                    errorMsg,
+                    loadProducts,
+                    addProduct
+                }
+
             }
         }).mount('#app');
     </script>
